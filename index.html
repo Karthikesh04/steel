@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORGED FOR INDUSTRY • steel & fabrication</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f4f7fa;   /* bright base */
+      color: #1e2b32;               /* dark slate for text */
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      font-weight: 350;
+      scroll-behavior: smooth;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap');
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* new bright theme variables */
+    :root {
+      --bg-light: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-bg-solid: #ffffff;
+      --accent-bright: #c24f0f;      /* deeper orange for contrast on light */
+      --accent-soft: #e68a4c;
+      --text-dark: #15262e;
+      --text-muted-light: #3e5563;
+      --border-light: #cbd5e1;
+      --shadow-sm: 0 8px 20px rgba(0, 20, 30, 0.08);
+    }
+
+    h1, h2, h3 {
+      font-weight: 450;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 600;
+      line-height: 1.0;
+      text-transform: uppercase;
+      color: #0b1c24;                /* dark, no gradient needed on bright */
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      border-left: 6px solid var(--accent-bright);
+      padding-left: 1.5rem;
+      color: #0a1d29;
+    }
+
+    .section-subhead {
+      color: var(--text-muted-light);
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin-top: -1.2rem;
+      margin-bottom: 3rem;
+    }
+
+    /* hero with factory background */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: url('https://images.pexels.com/photos/1061599/pexels-photo-1061599.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;
+      /* heavy industry plant image from Pexels (free) */
+      border-bottom: 1px solid #c0cfda;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.75); /* bright overlay */
+      backdrop-filter: blur(2px);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      background: rgba(255,255,255,0.5);
+      padding: 2rem 3rem;
+      border-radius: 40px;
+      backdrop-filter: blur(3px);
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+    .hero p {
+      font-size: 1.4rem;
+      color: #1d3744;
+      margin: 1.5rem 0 2rem;
+    }
+    .scroll-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: #1e3b48;
+      background: rgba(255,255,240,0.7);
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 500;
+      border: 1px solid #b9ccd9;
+    }
+
+    /* card style for bright theme */
+    .card {
+      background: var(--card-bg-solid);
+      border: 1px solid #dde7ed;
+      padding: 2rem 1.8rem;
+      border-radius: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+      backdrop-filter: blur(2px);
+    }
+    .card:hover {
+      border-color: var(--accent-bright);
+      box-shadow: 0 15px 25px -10px rgba(170, 90, 10, 0.15);
+    }
+
+    .card i {
+      color: var(--accent-bright);
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .metric-highlight {
+      font-size: 3rem;
+      font-weight: 600;
+      color: #0d2e3b;
+      line-height: 1.2;
+    }
+    .metric-label {
+      color: #3f5b6b;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* process step numbers */
+    .step-num {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--accent-bright);
+      text-stroke: 2px var(--accent-bright);
+      line-height: 1;
+    }
+
+    /* clients brighter */
+    .logo-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem 3.5rem;
+      margin: 2.5rem 0;
+      color: #1b4b5e;
+      font-weight: 500;
+      font-size: 1.3rem;
+      background: rgba(255,255,255,0.5);
+      padding: 2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(3px);
+      border: 1px solid #e2edf2;
+    }
+
+    .product-tile {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(3px);
+      border-radius: 20px;
+      padding: 1.8rem 1.5rem;
+      border-left: 5px solid var(--accent-bright);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #e1edf2;
+    }
+
+    /* background image sections */
+    .bg-section {
+      position: relative;
+      background-attachment: fixed; /* optional, subtle parallax */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 40px;
+      margin: 4rem 0;
+      padding: 3rem 2rem;
+    }
+    .bg-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(2px);
+      border-radius: 40px;
+    }
+    .bg-section > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* specific image backgrounds */
+    .molten-bg {
+      background-image: url('https://images.pexels.com/photos/257775/pexels-photo-257775.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); /* steel glowing */
+    }
+    .quality-bg {
+      background-image: url('https://images.pexels.com/photos/34650/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); /* industrial quality */
+    }
+    .global-bg {
+      background-image: url('https://images.pexels.com/photos/4506239/pexels-photo-4506239.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); /* shipping port/containers */
+    }
+    .products-bg {
+      background-image: url('https://images.pexels.com/photos/163190/steel-industry-metal-factory-163190.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'); /* steel beams */
+    }
+
+    .contact-block {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #cde0e9;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.25rem;
+      color: #0b2939;
+    }
+    .contact-detail i {
+      color: var(--accent-bright);
+      font-size: 2rem;
+    }
+
+    hr {
+      border: none;
+      border-top: 2px solid #cbdee9;
+      margin: 3rem 0;
+    }
+
+    footer {
+      padding: 2rem 0 4rem;
+      color: #3b5a6b;
+    }
+
+    /* grid */
+    .grid-2, .grid-3, .grid-4 { display: grid; gap: 2rem; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .hero-content { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- hero with factory background -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>FORGED FOR<br>INDUSTRY</h1>
+      <p>High-strength steel, engineered to spec — cut, formed, and finished under one roof.</p>
+      <div class="scroll-hint">
+        <i class="fas fa-arrow-down" style="color: var(--accent-bright);"></i> <span>Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- modern steel production (cards, no extra bg) -->
+    <section style="margin: 5rem 0;">
+      <h2>MODERN STEEL PRODUCTION</h2>
+      <div class="section-subhead">From raw material to finished section — controlled, repeatable, certified.</div>
+      <div class="grid-3">
+        <div class="card"><i class="fas fa-fire"></i><h3>Cutting & Burning</h3><p>CNC oxy-fuel and plasma cutting with tight tolerances.</p></div>
+        <div class="card"><i class="fas fa-cog"></i><h3>Forming & Bending</h3><p>Roll forming and press braking for complex profiles.</p></div>
+        <div class="card"><i class="fas fa-welder"></i><h3>Welding & Assembly</h3><p>MIG/TIG and robotic welding with full traceability.</p></div>
+      </div>
+    </section>
+
+    <!-- Precision & Scale with bright background -->
+    <section style="margin: 5rem 0;">
+      <h2>Precision & Scale</h2>
+      <div class="section-subhead">We run tight tolerances at industrial volume — predictable timelines, perfect fit.</div>
+      <div class="grid-4">
+        <div class="card"><div class="metric-highlight">≤ 0.2 mm</div><div class="metric-label">Typical tolerance</div></div>
+        <div class="card"><div class="metric-highlight">48 hr</div><div class="metric-label">Standard turnaround</div></div>
+        <div class="card"><div class="metric-highlight">12 k+</div><div class="metric-label">Tons shipped monthly</div></div>
+        <div class="card"><div class="metric-highlight">ISO 9001</div><div class="metric-label">Certified quality</div></div>
+      </div>
+    </section>
+
+    <!-- 3‑step process (no extra bg) -->
+    <section style="margin: 5rem 0;">
+      <h2>01 — 03 process</h2>
+      <div class="grid-3">
+        <div class="card"><span class="step-num">01</span><h3>Review</h3><p>Upload drawings → feasibility + material check.</p></div>
+        <div class="card"><span class="step-num">02</span><h3>Produce</h3><p>Cut, form, weld, finish with in‑process QC.</p></div>
+        <div class="card"><span class="step-num">03</span><h3>Deliver</h3><p>Kit‑packed, labeled, on‑time to site or warehouse.</p></div>
+      </div>
+    </section>
+
+    <!-- MOLTEN METAL + QUALITY CONTROL with background images -->
+    <div class="grid-2" style="gap: 2rem;">
+      <!-- molten metal with photo -->
+      <div class="bg-section molten-bg" style="padding: 2.5rem; border-radius: 40px;">
+        <h2 style="border-left-color: var(--accent-bright);">MOLTEN METAL</h2>
+        <p style="font-size: 1.2rem;">Heat, chemistry, and control — turning raw material into high‑performance steel.</p>
+        <div style="margin-top: 2rem; font-size: 4rem; font-weight: 600; color: #0f3445;">1,600 °C</div>
+        <div class="metric-label">Peak furnace output with real‑time temp control & batch traceability.</div>
+      </div>
+      <!-- quality control with photo -->
+      <div class="bg-section quality-bg" style="padding: 2.5rem; border-radius: 40px;">
+        <h2 style="border-left-color: var(--accent-bright);">QUALITY CONTROL</h2>
+        <p>Every batch is measured, documented, and verified before it leaves the floor.</p>
+        <ul style="list-style: none; margin-top: 1.8rem; color: #0d3849;">
+          <li><i class="fas fa-check-circle" style="color: var(--accent-bright); margin-right: 10px;"></i> Dimensional checks</li>
+          <li><i class="fas fa-check-circle" style="color: var(--accent-bright); margin-right: 10px;"></i> Surface finish validation</li>
+          <li><i class="fas fa-check-circle" style="color: var(--accent-bright); margin-right: 10px;"></i> Certified material reports</li>
+          <li><i class="fas fa-check-circle" style="color: var(--accent-bright); margin-right: 10px;"></i> Traceable batch IDs</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GLOBAL DELIVERY with background -->
+    <section class="bg-section global-bg" style="margin: 5rem 0; padding: 3rem 2.5rem;">
+      <h2>GLOBAL DELIVERY</h2>
+      <p style="font-size: 1.3rem; max-width: 700px;">Kit‑packed, labeled, and shipped — on time, to spec, anywhere.</p>
+      <div style="display: flex; gap: 3rem; flex-wrap: wrap; margin: 2rem 0 1rem;">
+        <div><span class="metric-highlight">40+</span> <span class="metric-label">countries</span></div>
+        <div><span class="metric-highlight">✈️</span> <span class="metric-label">Direct mill shipments, full docs & customs support</span></div>
+      </div>
+    </section>
+
+    <!-- Trusted worldwide (clients) light strip -->
+    <section style="margin: 5rem 0;">
+      <h2>Trusted Worldwide</h2>
+      <div class="section-subhead">Infrastructure, energy & heavy equipment leaders.</div>
+      <div class="logo-strip">
+        <span>AECOM</span> <span>Bechtel</span> <span>Siemens Energy</span> <span>Volvo CE</span> <span>Larsen & Toubro</span>
+        <span>Skanska</span> <span>Samsung C&T</span> <span>Vinci</span> <span>Ferrovial</span>
+      </div>
+      <div class="logo-strip" style="margin-top: 0;"> <span>McDermott</span> <span>Petrofac</span> <span>Tata Projects</span> </div>
+    </section>
+
+    <!-- Our Products with subtle factory background -->
+    <section class="bg-section products-bg" style="margin: 5rem 0; padding: 3rem 2rem;">
+      <h2>Our Products</h2>
+      <div class="section-subhead">Standard sections, custom profiles, finished assemblies — made to spec.</div>
+      <div class="grid-3">
+        <div class="product-tile"><strong>Structural Beams</strong><br>Wide-flange and H-beams for heavy frameworks.</div>
+        <div class="product-tile"><strong>Angles & Channels</strong><br>Rolled sections for bracing and supports.</div>
+        <div class="product-tile"><strong>Steel Plate</strong><br>Cut‑to‑size for tanks, bases, connections.</div>
+        <div class="product-tile"><strong>Hollow Sections</strong><br>SHS/RHS for trusses, columns, frames.</div>
+        <div class="product-tile"><strong>Rebar & Mesh</strong><br>Reinforcing bar and welded mesh for concrete.</div>
+        <div class="product-tile"><strong>Custom Assemblies</strong><br>Welded kits, brackets, prefab modules.</div>
+      </div>
+    </section>
+
+    <!-- Start a project + contact (bright card) -->
+    <section style="margin: 5rem 0;">
+      <div class="contact-block">
+        <div>
+          <h2 style="border-left: none; padding-left: 0; margin-bottom: 0.5rem;">Start a Project</h2>
+          <p style="color: #315e73;">Feasibility review, lead time & quote — within 48h.</p>
+        </div>
+        <div>
+          <div class="contact-detail"><i class="fas fa-envelope"></i> sales@xsteelfactory.com</div>
+          <div class="contact-detail"><i class="fas fa-phone-alt"></i> +1 (412) 555-0187</div>
+        </div>
+      </div>
+      <div style="margin: 2rem 0; padding: 1.5rem; background: rgba(255,255,255,0.7); border-radius: 60px; backdrop-filter: blur(2px); color: #194353;">
+        <i class="fas fa-map-pin" style="color: var(--accent-bright); margin-right: 15px;"></i>4400 Industrial Parkway, Pittsburgh, PA 15201
+      </div>
+    </section>
+
+    <hr>
+    <footer>
+      © FORGED FOR INDUSTRY — factory photography from Pexels (demo). engineered in Pittsburgh.
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const hint = document.querySelector('.scroll-hint');
+      if (hint) {
+        hint.addEventListener('click', () => {
+          window.scrollBy({ top: window.innerHeight - 80, behavior: 'smooth' });
+        });
+      }
+      console.log('Bright industrial edition with factory backgrounds');
+    })();
+  </script>
+</body>
+</html>
